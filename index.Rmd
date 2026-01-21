@@ -1,0 +1,107 @@
+---
+title: "Interactive Car Analysis"
+author: "Altamash Ali"
+date: "January 22, 2026"
+output: 
+  html_document:
+    theme: flatly
+    highlight: tango
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+<style type="text/css">
+/* 1. POSITION THE FIRST TITLE (EXECUTIVE SUMMARY) */
+#executive-summary {
+    margin-top: 80px !important;
+    padding-top: 0px !important;
+}
+
+/* 2. UNIFORM SPACING FOR ALL OTHER MAIN TITLES */
+h1 {
+    margin-top: 100px !important;
+    margin-bottom: 30px !important;
+    border-bottom: 1px solid #eee; /* Adds a professional subtle underline */
+    padding-bottom: 10px;
+}
+
+/* 3. SUB-HEADER SPACING */
+h3 {
+    margin-top: 40px !important;
+    margin-bottom: 20px !important;
+    color: #2c3e50;
+}
+
+/* 4. KILL INFINITE SCROLL */
+.tocify-extend-page {
+    display: none !important;
+    height: 0 !important;
+}
+
+/* 5. CLEAN FOOTER */
+hr {
+    margin-top: 100px;
+}
+body {
+    padding-bottom: 50px !important;
+}
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(plotly)
+```
+
+# Executive Summary
+
+### Project Goal
+
+To visualize the relationship between vehicle weight, horsepower, and fuel efficiency using interactive web-based tools.
+
+### Methodology
+
+* *Dataset:* `mtcars` (Motor Trend Car Road Tests)
+* *Tools:* R Markdown & Plotly
+
+### Key Findings
+
+* *Correlation:* Strong negative correlation between Horsepower and MPG.
+* *Weight Factor:* Heavier vehicles (indicated by marker size) consistently demonstrate lower fuel efficiency.
+
+# Interactive Analysis
+
+The visualization below allows for multi-dimensional exploration of the dataset.
+
+* `X-Axis    :` Horsepower (hp)
+* `Y-Axis    :` Miles Per Gallon (mpg)
+* `Color     :` Cylinder Count (cyl)
+* `Size      :` Weight (wt)
+
+```{r}
+data(mtcars)
+mtcars$cyl <- as.factor(mtcars$cyl)
+
+plot_ly(data = mtcars, 
+        x = ~hp, 
+        y = ~mpg, 
+        color = ~cyl, 
+        size = ~wt, 
+        type = "scatter", 
+        mode = "markers",
+        marker = list(opacity = 0.7, line = list(color = 'white', width = 1)),
+        text = ~paste("<b>Car:</b>", rownames(mtcars),
+                      "<br><b>MPG:</b>", mpg,
+                      "<br><b>HP:</b>", hp,
+                      "<br><b>Weight:</b>", wt)) %>%
+  layout(
+    title = "Vehicle Performance Metrics",
+    xaxis = list(title = "Horsepower (hp)"),
+    yaxis = list(title = "Miles Per Gallon (mpg)"),
+    legend = list(title = list(text = "Cylinders"))
+  )
+```
+<center><small style="color: gray;">(Hover over points for details • Use the toolbar to zoom)</small></center>
+
+### Source Code
+The full source code for this project is available on GitHub: [View Source on GitHub](https://github.com/realAltamashAli/Plotly_Presentation)
