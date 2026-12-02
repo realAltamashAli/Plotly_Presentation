@@ -1,6 +1,6 @@
 # Interactive Car Analysis
 
-This project features an interactive plot created with Plotly and hosted via GitHub Pages.
+This project features an interactive plot created with Plotly.
 
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
